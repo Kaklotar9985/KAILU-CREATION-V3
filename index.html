@@ -36,7 +36,7 @@
   <link rel="icon" type="image/png" href="images/kailu-logo-mark-tm.webp">
   <meta property="og:title" content="KAILU CREATION™ | Your Style, Our Creation">
   <meta property="og:image" content="images/kailu-logo-transparent-tm.webp">
-  <link rel="stylesheet" href="style.css?v=20261108-order-success-restored">
+  <link rel="stylesheet" href="style.css?v=20261211-taller-red-guide-slider">
 </head>
 
   
@@ -61,6 +61,9 @@
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/></svg>
       <span id="wishlistCount" class="wishlist-count">0</span>
     </button>
+    <button id="myOrdersShortcut" class="my-orders-shortcut" type="button" aria-label="View My Orders" title="My Orders">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6.5 8.5h11l1.2 12h-13l.8-12Z"/><path d="M9 8.5V6a3 3 0 0 1 6 0v2.5M9.5 12.2h5M9.5 15.6h5"/></svg>
+    </button>
     <button id="cartShortcut" class="cart-shortcut" type="button" aria-label="Open cart">
       <span class="cart-icon" aria-hidden="true">🛍</span> Cart <span id="cartCount" class="count">0</span>
     </button>
@@ -71,7 +74,7 @@
       <div class="hero-copy">
         <span class="eyebrow"><span class="eyebrow-line"></span> THE KAILU EXPERIENCE · ETHNIC WEAR</span>
         <h1>Your Style,<br><em>Our Creation.</em></h1>
-        <p>खूबसूरत एथनिक कलेक्शन, सोच-समझकर तैयार की गई पैकेजिंग और हर ऑर्डर में खास एहसास। अपनी पसंद चुनें और ऑर्डर करें।</p>
+        <p>Explore our beautiful ethnic collections, thoughtfully prepared packaging, and a special touch in every order. Choose your favorite and place your order.</p>
         <div class="hero-actions">
           <a href="#products" class="primary-link">Discover the Collection <span>↗</span></a>
           
@@ -83,24 +86,18 @@
           <span><b aria-hidden="true">↗</b> Easy ordering</span>
         </div>
       </div>
-      <div class="hero-art" aria-label="Featured KAILU CREATION™ ethnic collection">
-        <div class="hero-photo photo-back">
-          <img src="images/catalog-2-1.webp" alt="Mustard floral ethnic suit" loading="eager">
-          <span class="photo-caption">TIMELESS ELEGANCE</span>
+      <div class="hero-art hero-catalog-slider" id="heroCatalogSlider" aria-label="KAILU CREATION catalog slider">
+        <div class="hero-carousel-stage" id="heroCarouselStage" aria-label="Featured catalogs">
+          <span class="hero-carousel-loading">Discover the KAILU collection</span>
         </div>
-        <div class="hero-photo photo-main">
-          <img src="images/catalog-1-1.webp" alt="Blue floral ethnic suit" loading="eager">
-          <span class="season-label">THE NEW EDIT <b>✦</b></span>
+        <div class="hero-carousel-controls" aria-label="Catalog slider controls">
+          <button class="hero-carousel-arrow" id="heroCarouselPrev" type="button" aria-label="Previous catalog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14.5 5-7 7 7 7"/></svg>
+          </button>
+          <button class="hero-carousel-arrow" id="heroCarouselNext" type="button" aria-label="Next catalog">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9.5 5 7 7-7 7"/></svg>
+          </button>
         </div>
-        <div class="hero-photo photo-front">
-          <img src="images/catalog-3-1.webp" alt="Sage green ethnic suit" loading="eager">
-          <span class="front-label">Made to feel beautiful</span>
-        </div>
-        <div class="brand-packaging-card" aria-label="KAILU CREATION™ branded luxury shopping bag">
-          <img src="images/kailu-shopping-bag-tm.webp" alt="Official KAILU CREATION™ luxury shopping bag" loading="eager">
-          <span>THE KAILU EXPERIENCE</span>
-        </div>
-        <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
       </div>
     </section>
 
@@ -200,8 +197,8 @@
           <div id="deliveryFields" hidden>
             <div class="checkout-heading">Delivery details</div>
             <label class="field-label" for="customerName">Full name <span class="required-mark">*</span></label>
-            <input id="customerName" class="customer-input" type="text" placeholder="Enter your full name" autocomplete="name" required>
-            <label class="field-label" for="customerEmail">Email Address <span class="optional-mark">(optional)</span></label>
+            <!--input id="customerName" class="customer-input" type="text" placeholder="Enter your full name" autocomplete="name" required -->
+            <!--label class="field-label" for="customerEmail">Email Address <span class="optional-mark">(optional)</span></label -->
             <input id="customerEmail" class="customer-input" type="email" placeholder="Enter your email address" autocomplete="email">
             <label class="field-label" for="mobileNumber">Mobile Number <span class="required-mark">*</span></label>
             <input id="mobileNumber" class="customer-input" type="tel" inputmode="numeric" pattern="[6-9][0-9]{9}" minlength="10" maxlength="10" placeholder="Enter 10-digit mobile number" autocomplete="tel-national" required>
@@ -233,6 +230,62 @@
       <p class="success-subtitle">Your order request has been submitted successfully.<br>Our team will contact you soon.</p>
       <button id="continueShoppingSuccess" class="success-continue" type="button">Continue Shopping</button>
     </div>
+  </div>
+  <div id="myOrdersModal" class="tracking-modal" hidden role="dialog" aria-modal="true" aria-labelledby="myOrdersTitle">
+    <button class="tracking-backdrop" type="button" data-close-my-orders aria-label="Close My Orders"></button>
+    <section class="tracking-panel">
+      <header class="tracking-header">
+        <img src="images/kailu-logo-mark-tm.webp" alt="KAILU CREATION" class="tracking-logo">
+        <div><span class="tracking-eyebrow">KAILU CREATION</span><h2 id="myOrdersTitle">My Orders</h2></div>
+        <button id="closeMyOrders" class="tracking-close" type="button" aria-label="Close My Orders">×</button>
+      </header>
+      <div class="tracking-body">
+        <section id="trackingVerifySection" class="tracking-verify-section">
+          <p class="tracking-intro">Enter the full name and mobile number used when placing your order to view your orders.</p>
+          <form id="trackingVerifyForm" class="tracking-verify-form" novalidate>
+            <div class="tracking-verify-field"><label for="trackingCustomerName">Full Name</label><input id="trackingCustomerName" name="customerName" type="text" maxlength="100" autocomplete="name" placeholder="Enter your full name" required></div>
+            <div class="tracking-verify-field"><label for="trackingMobileNumber">Mobile Number</label><input id="trackingMobileNumber" name="mobileNumber" type="tel" inputmode="numeric" maxlength="10" pattern="[6-9][0-9]{9}" autocomplete="tel-national" placeholder="10-digit mobile number" required></div>
+            <button id="trackingVerifyButton" class="tracking-primary-button" type="submit">View My Orders <span>→</span></button>
+          </form>
+          <p id="trackingVerifyMessage" class="tracking-feedback" role="status" aria-live="polite"></p>
+        </section>
+        <section id="trackingOrdersSection" class="tracking-orders-section" hidden>
+          <div class="tracking-orders-heading"><div><span class="tracking-eyebrow">ORDER HISTORY</span><h3>All Your Orders</h3></div><button id="trackingChangeCustomer" type="button" class="tracking-text-button">Enter Different Details</button></div>
+          <div id="trackingOrdersList" class="tracking-orders-list" aria-live="polite"></div>
+          <p id="trackingOrdersMessage" class="tracking-feedback" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+    </section>
+  </div>
+  <div id="orderEditModal" class="tracking-edit-modal" hidden role="dialog" aria-modal="true" aria-labelledby="orderEditTitle">
+    <button class="tracking-edit-backdrop" type="button" data-close-order-edit aria-label="Close Edit Order"></button>
+    <section class="tracking-edit-panel"><header class="tracking-edit-header"><div><span class="tracking-eyebrow">UPDATE ORDER</span><h2 id="orderEditTitle">Edit Order</h2></div><button id="closeOrderEdit" class="tracking-close" type="button" aria-label="Close Edit Order">×</button></header><div id="orderEditContent" class="tracking-edit-content"></div></section>
+  </div>
+  <div id="orderCancelConfirm" class="tracking-confirm-modal" hidden role="alertdialog" aria-modal="true" aria-labelledby="orderCancelTitle">
+    <section class="tracking-confirm-card tracking-cancel-card">
+      <span class="tracking-confirm-icon">!</span>
+      <h3 id="orderCancelTitle">Confirm Order Cancellation</h3>
+      <p>Are you sure you want to cancel this order?</p>
+      <div class="tracking-cancel-reason-field">
+        <label for="cancelOrderReason">Cancellation Reason <strong>*</strong></label>
+        <select id="cancelOrderReason" required>
+          <option value="">Select a reason</option>
+          <option value="No longer needed / Changed my mind">No longer needed / Changed my mind</option>
+          <option value="Incorrect size selected">Incorrect size selected</option>
+          <option value="Incorrect product selected">Incorrect product selected</option>
+          <option value="Incorrect address or mobile number">Incorrect address or mobile number</option>
+          <option value="Delivery is taking too long">Delivery is taking too long</option>
+          <option value="Purchased from another store">Purchased from another store</option>
+          <option value="Other">Other</option>
+        </select>
+        <textarea id="cancelOrderReasonDetails" rows="3" maxlength="500" placeholder="Enter the reason for cancellation..." hidden></textarea>
+      </div>
+      <p id="cancelOrderMessage" class="tracking-feedback" role="status" aria-live="polite"></p>
+      <div class="tracking-confirm-actions">
+        <button id="confirmCancelOrder" type="button" class="tracking-danger-button">Yes, Cancel Order</button>
+        <button id="keepOrderButton" type="button" class="tracking-secondary-button">No, Keep My Order</button>
+      </div>
+    </section>
   </div>
   <div id="catalogDetailsModal" class="catalog-details-modal" hidden role="dialog" aria-modal="true" aria-labelledby="detailProductName">
     <button class="catalog-details-backdrop" type="button" data-close-catalog-details aria-label="Close catalog details"></button>
@@ -302,6 +355,70 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <script src="pincode-serviceability.js"></script>
   <script src="products-data.js?v=20261029-video-icon-fix"></script>
-  <script src="script.js?v=20261108-order-success-restored"></script>
+  <script src="script.js?v=20261211-wide-five-photo-slider-no-counter"></script>
+  <script>
+  // My Orders click compatibility bridge. The normal listener is installed by
+  // script.js. This bridge covers a stale/partially loaded script without
+  // changing the ordinary checkout or order-submission code.
+  (function () {
+    "use strict";
+    var trigger = document.getElementById("myOrdersShortcut");
+    var modal = document.getElementById("myOrdersModal");
+    if (!trigger || !modal || trigger.dataset.kailuTrackingBound === "true") return;
+
+    trigger.addEventListener("click", function () {
+      if (!modal.hidden) return;
+      try {
+        if (typeof window.openMyOrders === "function") window.openMyOrders();
+      } catch (error) {
+        console.warn("KAILU: Primary My Orders handler was unavailable; using fallback.", error);
+      }
+      if (!modal.hidden) return;
+
+      // Last-resort display path: the modal remains usable even if the main
+      // script stopped before registering its My Orders click handler.
+      try {
+        var current = history.state && typeof history.state === "object" ? history.state : {};
+        if (current.kailuApp !== true || current.kailuUI !== "my-orders") {
+          history.pushState(Object.assign({}, current, {
+            kailuApp: true,
+            kailuUI: "my-orders",
+            kailuBase: false,
+            kailuExitGuard: false,
+            kailuUiToken: "kailu-my-orders-fallback-" + Date.now()
+          }), "", window.location.href);
+        }
+      } catch (historyError) {
+        console.warn("KAILU: My Orders fallback could not update browser history.", historyError);
+      }
+      modal.hidden = false;
+      document.body.classList.add("tracking-modal-open");
+      window.setTimeout(function () {
+        var nameInput = document.getElementById("trackingCustomerName");
+        if (nameInput) nameInput.focus({ preventScroll: true });
+      }, 30);
+    });
+
+    // Close fallback is only needed when the main tracking functions are absent.
+    if (typeof window.closeMyOrders !== "function") {
+      var close = function () {
+        modal.hidden = true;
+        document.body.classList.remove("tracking-modal-open");
+      };
+      var closeButton = document.getElementById("closeMyOrders");
+      if (closeButton) closeButton.addEventListener("click", close);
+      modal.addEventListener("click", function (event) {
+        var target = event.target instanceof Element ? event.target : event.target && event.target.parentElement;
+        if (target && target.closest("[data-close-my-orders]")) close();
+      });
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && !modal.hidden) close();
+      });
+      window.addEventListener("popstate", function () {
+        if (!modal.hidden) close();
+      });
+    }
+  })();
+  </script>
 </body>
 </html>
